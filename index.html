@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lịch nail Tết 2027</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lịch Tết">
+<meta name="theme-color" content="#6e1018">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Dancing+Script:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--red:#6e1018;--red2:#8d1a23;--cream:#fbf1e4;--line:#e3cfc0;--ink:#3a1216;--muted:#8a6a62;--gold:#f5c842;--goldDeep:#b8860b;--gray:#cfc6c0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--red);color:var(--ink);font:15px/1.45 "Be Vietnam Pro",-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--red2)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:calc(env(safe-area-inset-top) + 18px) 16px 14px;text-align:center;color:var(--cream);background:radial-gradient(120% 90% at 50% 0%,#9b2530 0%,var(--red) 70%)}
+header small{font-family:"Playfair Display",serif;font-style:italic;font-size:17px;color:#f3d8a8}
+header h1{margin:2px 0 4px;font-weight:800;font-size:clamp(30px,9vw,44px);line-height:1.05;letter-spacing:.5px;color:var(--cream)}
+header p{margin:0;font-size:14px;color:#f0cdbf}
+.legend{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:13px;color:#f0cdbf;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(255,255,255,.4)}
+</style>
+<header>
+  <small id="shop">Tiệm Nail Của Bạn</small>
+  <h1 id="ttl">LỊCH TẾT 2027</h1>
+  <p id="stat">Đang tải…</p>
+  <div class="legend"><span><i style="background:var(--cream)"></i>Còn trống</span><span><i style="background:var(--gold)"></i>Đã có khách</span><span><i style="background:var(--gray)"></i>Nghỉ</span></div>
+</header>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:0 6px calc(env(safe-area-inset-bottom) + 96px)}
+.note{background:#fff4d6;color:#7a5a00;border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 10px}
+.wrap{background:var(--cream);border-radius:14px;overflow-x:auto;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:calc(52px + var(--n)*34px)}
+th,td{border:1px solid var(--line);padding:0;text-align:center}
+thead th{font-size:12px;letter-spacing:-.2px;font-weight:600;color:var(--red2);padding:9px 0;background:var(--cream);position:sticky;top:0}
+th.d{width:52px;position:sticky;left:0;z-index:2;background:var(--cream)}
+tbody th{font-weight:600;color:var(--red2);font-size:13px;line-height:1.2;padding:8px 2px}
+tbody th small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+tbody tr.today th{background:#f7d9d0}
+tbody th button{all:unset;display:block;width:100%;cursor:pointer;padding:8px 2px}
+tbody th.d{padding:0}
+tbody th i{display:block;font-style:normal;font-size:10px;color:#fff;background:var(--red2);border-radius:6px;margin:3px auto 0;width:max-content;padding:0 5px}
+td.none{background:repeating-linear-gradient(135deg,#f3e6db 0 5px,var(--cream) 5px 10px)}
+td button em{display:block;font-style:normal;font-size:10px;font-weight:600;color:#a8938a;letter-spacing:-.2px}
+td button.bk em{color:#7a5a00}
+td button.closed{height:44px;font-size:13px;color:#6d625c;background:var(--gray)}
+td button{display:block;width:100%;height:52px;border:0;background:transparent;font-size:10.5px;font-weight:600;line-height:1.15;padding:2px;overflow:hidden;color:var(--ink);transition:background .15s}
+td button:active{background:#f2e1d3}
+td button.bk{background:var(--gold);box-shadow:inset 0 0 0 1px var(--goldDeep)}
+td button.off{background:var(--gray);color:#6d625c}
+td button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+td button.past{opacity:.55}
+</style>
+<main>
+  <div id="modeNote" class="note hidden"></div>
+  <div id="editBar" class="editBar hidden">Đang sửa giờ: bấm vào ô để đổi hoặc bỏ khung giờ · bấm “Xong” khi sửa xong</div>
+  <section id="login" class="hidden" style="max-width:360px;margin:20px auto;background:var(--cream);border-radius:16px;padding:16px">
+    <b>Đăng nhập chủ tiệm</b>
+    <input id="em" type="email" placeholder="Email" style="margin-top:10px" autocomplete="username" inputmode="email">
+    <input id="pw" type="password" placeholder="Mật khẩu" style="margin-top:8px" autocomplete="current-password">
+    <button id="loginBtn" class="btnP">Đăng nhập</button>
+    <button id="forgotBtn" class="btnG">Quên mật khẩu</button>
+    <div id="loginErr" class="err"></div>
+  </section>
+  <div class="wrap" id="wrap"><table id="grid"></table></div>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:6px;justify-content:center;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(transparent,rgba(60,6,12,.9) 40%)}
+.dock button{flex:1;max-width:130px;border:0;border-radius:999px;padding:12px 4px;font-size:15px;white-space:nowrap;font-weight:600;background:var(--cream);color:var(--red)}
+.dock button.main{background:var(--gold);color:var(--ink)}
+.dock button.on{background:#fff;color:var(--red);box-shadow:0 0 0 3px var(--gold)}
+.editBar{position:sticky;top:0;z-index:5;background:var(--gold);color:var(--ink);font-weight:600;font-size:14px;text-align:center;padding:9px 12px;border-radius:12px;margin:0 0 8px}
+body.editing td button[data-t]{outline:2px dashed #e0b23a;outline-offset:-5px}
+body.editing td button[data-t].bk{outline-color:var(--goldDeep)}
+.bigTime{font-size:28px!important;font-weight:700;text-align:center;padding:14px!important}
+.quick{display:flex;gap:6px;margin-top:8px}
+.quick button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-weight:600}
+.bg{position:fixed;inset:0;background:rgba(30,5,8,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--cream);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.grab{width:40px;height:5px;border-radius:3px;background:#d8c3b4;margin:0 auto 12px}
+.sheet h2{margin:0;font-size:21px;color:var(--red)}
+.sheet .sub{color:var(--muted);font-size:14px;margin-bottom:4px}
+.sheet label{display:block;font-size:14px;color:var(--muted);margin:11px 0 5px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.btnP{width:100%;border:0;border-radius:999px;padding:14px;background:var(--red2);color:#fff;font-weight:600;margin-top:12px}
+.btnG{width:100%;border:1.5px solid var(--line);border-radius:999px;padding:12px;background:#fff;margin-top:8px}
+.btnBad{color:#b3261e;border-color:#efc1bc}
+.err{color:#b3261e;font-size:14px;margin-top:6px;min-height:1em}
+.kv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin:12px 0}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #f0e3d8}
+.kv div:first-child{border-top:0}
+.kv span{color:var(--muted);flex:none}
+.kv b{text-align:right;word-break:break-word}
+.kv a{color:var(--red2);font-weight:600}
+.chipRow{display:flex;gap:8px;margin-top:12px}
+.chipRow button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 6px;font-size:14px}
+textarea.out{min-height:220px;font-size:14px}
+.tpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tpl button{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;font-weight:600;display:flex;align-items:center;gap:8px}
+.tpl button i{width:26px;height:26px;border-radius:8px;flex:none}
+.tpl button.on{border-color:var(--red2);background:#fff3ee}
+.pv{margin-top:12px;display:grid;gap:10px}
+.pv img{width:100%;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.2);display:block;-webkit-touch-callout:default}
+.te{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.te span{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 4px 5px 12px;font-weight:600;font-variant-numeric:tabular-nums}
+.te span.used{border-color:var(--goldDeep);background:#fff6d8}
+.te span button{border:0;background:none;width:28px;height:28px;border-radius:50%;color:var(--muted);font-size:17px;line-height:1}
+.teAdd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.teAdd button,.teGen button{border:0;border-radius:12px;background:var(--red2);color:#fff;font-weight:600;padding:0 16px}
+.teGen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.teGen label{margin:0 0 4px;font-size:12px}
+.teGen button{grid-column:1/-1;padding:11px;background:#fff;color:var(--red2);border:1.5px solid var(--line)}
+details.gen{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+details.gen summary{font-weight:600;color:var(--red2);cursor:pointer}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+</style>
+<div class="dock" id="dock">
+  <button class="main" id="imgBtn">Xuất ảnh</button>
+  <button id="editBtn">Sửa giờ</button>
+  <button id="copyBtn">Copy giờ</button>
+  <button id="setBtn">Cài đặt</button>
+</div>
+<div id="bg" class="bg hidden"><div class="sheet" id="sheet"></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+import { getFirestore, doc, collection, getDoc, getDocs, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const label=t=>{const[h,m]=t.split(":").map(Number);return h+"h"+(m?pad(m):"")};
+const money=n=>Number(n||0).toLocaleString("vi-VN")+"đ";
+const DEFAULT={shop:"Tiệm Nail Của Bạn",title:"LỊCH TẾT 2027",from:"2027-01-22",to:"2027-02-05",
+  times:["08:00","09:30","11:00","13:00","14:30","16:00","17:30","19:00","20:30"]};
+
+// Âm lịch quanh Tết 2027: 08/01/2027 là mùng 1 tháng Chạp, 06/02/2027 là mùng 1 Tết
+function lunar(s){
+  const d=parse(s),day=Math.round((d-new Date(2027,0,8))/864e5);
+  if(day>=0&&day<29)return (day+1)+" Tết";
+  const t=Math.round((d-new Date(2027,1,6))/864e5);
+  if(t>=0&&t<10)return "Mùng "+(t+1);
+  return ["CN","T2","T3","T4","T5","T6","T7"][d.getDay()];
+}
+
+// ---------- Lưu trữ: Firebase (mỗi tài khoản chủ tiệm có lịch riêng) ----------
+let store=null;
+const ready=firebaseConfig&&firebaseConfig.apiKey&&!String(firebaseConfig.apiKey).includes("DAN_");
+const app=ready?initializeApp(firebaseConfig):null,auth=app&&getAuth(app),fdb=app&&getFirestore(app);
+function fbStore(uid){
+  const cfgRef=doc(fdb,"users",uid,"meta","config"),slotsRef=collection(fdb,"users",uid,"slots");
+  const toSlots=s=>{const o={};s.forEach(d=>{o[d.id]=d.data()});return o};
+  let unsub=[];
+  return{
+    name:"firebase",
+    async load(){const [c,s]=await Promise.all([getDoc(cfgRef),getDocs(slotsRef)]);return{config:c.exists()?c.data():null,slots:toSlots(s)}},
+    watch(cb){unsub.push(onSnapshot(slotsRef,s=>{if(!s.metadata.hasPendingWrites)cb(toSlots(s))},e=>console.warn(e)))},
+    watchConfig(cb){unsub.push(onSnapshot(cfgRef,d=>{if(d.exists()&&!d.metadata.hasPendingWrites)cb(d.data())},e=>console.warn(e)))},
+    stop(){unsub.forEach(f=>f());unsub=[]},
+    async saveSlot(k,v){return v?setDoc(doc(slotsRef,k),v):deleteDoc(doc(slotsRef,k))},
+    async saveConfig(c){return setDoc(cfgRef,JSON.parse(JSON.stringify(c)))}
+  };
+}
+
+const S={cfg:{...DEFAULT},slots:{}};
+const keyOf=(d,t)=>d+"_"+t.replace(":","");
+const timesFor=d=>Array.isArray(S.cfg.dayTimes?.[d])?S.cfg.dayTimes[d]:S.cfg.times;
+const hasOwn=d=>Array.isArray(S.cfg.dayTimes?.[d]);
+const toT=v=>{const m=String(v).toLowerCase().trim().match(/^(\d{1,2})(?:[h:](\d{0,2}))?$/);if(!m||+m[1]>23||+(m[2]||0)>59)return null;return pad(+m[1])+":"+pad(+(m[2]||0))};
+const tMin=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+function bookedAt(d,list){return list.filter(t=>{const v=S.slots[keyOf(d,t)];return v&&!v.off})}
+function days(){const out=[];for(let d=parse(S.cfg.from);d<=parse(S.cfg.to)&&out.length<60;d.setDate(d.getDate()+1))out.push(ymd(d));return out}
+
+// ---------- Vẽ bảng ----------
+function render(){
+  $("shop").textContent=S.cfg.shop;$("ttl").textContent=S.cfg.title;document.title=S.cfg.title;
+  const ds=days(),today=ymd(new Date()),n=Math.max(1,...ds.map(d=>timesFor(d).length));
+  let total=0,bk=0;
+  let h=`<thead><tr><th class="d">Ngày</th><th colspan="${n}">Bấm ô để ghi khách · bấm ngày để đổi giờ</th></tr></thead><tbody>`;
+  for(const d of ds){
+    const dt=parse(d),ts=timesFor(d);
+    h+=`<tr class="${d===today?"today":""}"><th class="d"><button data-day="${d}" aria-label="Chỉnh giờ ngày ${dt.getDate()}/${dt.getMonth()+1}">${dt.getDate()}/${dt.getMonth()+1}<small>${lunar(d)}</small></button></th>`;
+    if(!ts.length){h+=`<td colspan="${n}"><button class="closed" data-day="${d}">Nghỉ cả ngày</button></td></tr>`;continue}
+    for(const t of ts){
+      const v=S.slots[keyOf(d,t)];if(!v?.off)total++;
+      if(v&&!v.off)bk++;
+      const cls=v?(v.off?"off":"bk"):"";
+      h+=`<td><button class="${cls}${d<today?" past":""}" data-d="${d}" data-t="${t}" aria-label="${dt.getDate()}/${dt.getMonth()+1} ${label(t)}"><em>${label(t)}</em>${v?`<span>${v.off?"Nghỉ":esc(v.name)}</span>`:""}</button></td>`;
+    }
+    for(let i=ts.length;i<n;i++)h+=`<td class="none"></td>`;
+    h+="</tr>";
+  }
+  $("grid").innerHTML=h+"</tbody>";
+  $("grid").style.setProperty("--n",n);
+  $("stat").textContent=`Đã nhận ${bk} khách · còn trống ${Math.max(0,total-bk)} khung giờ`;
+  $("grid").querySelectorAll("td button[data-t]").forEach(b=>b.onclick=()=>S.editing?openTimeEdit(b.dataset.d,b.dataset.t):openSlot(b.dataset.d,b.dataset.t));
+  $("grid").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>openDay(b.dataset.day));
+}
+
+// ---------- Bảng trượt ----------
+const sheet=h=>{$("sheet").innerHTML='<div class="grab"></div>'+h;$("bg").classList.remove("hidden")};
+const close=()=>$("bg").classList.add("hidden");
+$("bg").onclick=e=>{if(e.target.id==="bg")close()};
+const when=(d,t)=>{const dt=parse(d);return`${label(t)} · ${dt.getDate()}/${dt.getMonth()+1} (${lunar(d)})`};
+
+function openSlot(d,t){
+  const v=S.slots[keyOf(d,t)];
+  if(!v||v.off)return openForm(d,t,v&&v.off?null:v);
+  sheet(`<h2>${esc(v.name)}</h2><div class="sub">${when(d,t)}</div>
+    <div class="kv">
+      <div><span>Điện thoại</span>${v.phone?`<a href="tel:${esc(v.phone)}">${esc(v.phone)}</a>`:"<b>—</b>"}</div>
+      <div><span>Làm gì</span><b>${esc(v.service)||"—"}</b></div>
+      <div><span>Đã cọc</span><b>${v.deposit?money(v.deposit):"Chưa cọc"}</b></div>
+      ${v.note?`<div><span>Ghi chú</span><b>${esc(v.note)}</b></div>`:""}
+    </div>
+    <div class="chipRow"><button id="edit">Sửa</button><button id="del" class="btnBad">Xóa lịch</button></div>
+    <button class="btnG" id="x">Đóng</button>`);
+  $("x").onclick=close;$("edit").onclick=()=>openForm(d,t,v);
+  $("del").onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bấm lần nữa để xóa";return}await setSlot(d,t,null);close()};
+}
+
+// Đổi giờ một ô: chỉ ảnh hưởng ngày đó, lịch khách (nếu có) đi theo
+async function moveCell(d,from,to){
+  const list=timesFor(d).map(x=>x===from?to:x).sort();
+  const old=S.slots[keyOf(d,from)];
+  S.cfg.dayTimes={...(S.cfg.dayTimes||{}),[d]:list};
+  if(old){S.slots[keyOf(d,to)]=old;delete S.slots[keyOf(d,from)]}
+  render();
+  try{await store.saveConfig(S.cfg);if(old){await store.saveSlot(keyOf(d,to),old);await store.saveSlot(keyOf(d,from),null)}}
+  catch(e){alertBox("Chưa lưu được: "+e.message)}
+}
+function openForm(d,t,v){
+  const isOff=S.slots[keyOf(d,t)]?.off;
+  sheet(`<h2>${v?"Sửa lịch":"Ghi lịch khách"}</h2><div class="sub">${when(d,t)}</div>
+    <label for="fTime">Giờ của khung này</label><input id="fTime" type="time" value="${t}" step="300">
+    <label for="fName">Tên khách</label><input id="fName" value="${esc(v?.name)}" placeholder="Ví dụ: Chị Lan" autocomplete="off">
+    <div class="row2"><div><label for="fPhone">Số điện thoại</label><input id="fPhone" type="tel" inputmode="tel" value="${esc(v?.phone)}"></div>
+      <div><label for="fDep">Tiền cọc</label><input id="fDep" inputmode="numeric" value="${v?.deposit||""}" placeholder="0"></div></div>
+    <label for="fSvc">Làm gì</label><input id="fSvc" value="${esc(v?.service)}" placeholder="Úp móng, sơn gel đỏ Tết…">
+    <label for="fNote">Ghi chú</label><input id="fNote" value="${esc(v?.note)}" placeholder="Mẫu, Zalo, khách quen…">
+    <div class="err" id="fErr"></div>
+    <button class="btnP" id="fSave">Lưu · tô vàng khung này</button>
+    ${v?"":`<button class="btnG" id="fTimeOnly">Chỉ đổi giờ, chưa ghi khách</button>`}
+    ${v?"":`<button class="btnG" id="fOff">${isOff?"Mở lại khung này":"Đánh dấu nghỉ (không nhận khách)"}</button>`}
+    <button class="btnG" id="x">Đóng</button>`);
+  $("x").onclick=close;
+  if($("fOff"))$("fOff").onclick=async()=>{await setSlot(d,t,isOff?null:{off:true});close()};
+  if($("fTimeOnly"))$("fTimeOnly").onclick=async()=>{const nt=$("fTime").value;
+    if(!nt||nt===t)return $("fErr").textContent="Chọn giờ mới ở ô “Giờ của khung này” trước nhé.";
+    if(timesFor(d).includes(nt))return $("fErr").textContent=`Ngày này đã có khung ${label(nt)} rồi.`;
+    await moveCell(d,t,nt);close()};
+  $("fTime").onchange=()=>{const nt=$("fTime").value;$("fErr").textContent=nt&&nt!==t?`Lưu xong, khung ${label(t)} ngày này sẽ đổi thành ${label(nt)}.`:""};
+  $("fSave").onclick=async()=>{
+    const name=$("fName").value.trim();if(!name)return $("fErr").textContent="Nhập tên khách nhé.";
+    const nt=$("fTime").value||t;
+    if(nt!==t){if(timesFor(d).includes(nt))return $("fErr").textContent=`Ngày này đã có khung ${label(nt)} rồi.`;
+      await moveCell(d,t,nt);t=nt}
+    await setSlot(d,t,{name,phone:$("fPhone").value.replace(/[^\d+]/g,""),service:$("fSvc").value.trim(),
+      deposit:Number($("fDep").value.replace(/\D/g,""))||0,note:$("fNote").value.trim(),at:new Date().toISOString()});
+    close();
+  };
+  setTimeout(()=>$("fName").focus(),150);
+}
+
+async function setSlot(d,t,v){
+  const k=keyOf(d,t),old=S.slots[k];
+  v?S.slots[k]=v:delete S.slots[k];render();
+  try{await store.saveSlot(k,v)}catch(e){old?S.slots[k]=old:delete S.slots[k];render();alertBox("Chưa lưu được: "+e.message)}
+}
+function alertBox(m){sheet(`<h2>Có lỗi</h2><p>${esc(m)}</p><button class="btnG" id="x">Đóng</button>`);$("x").onclick=close}
+
+// ---------- Chế độ sửa giờ: bấm ô là đổi giờ ----------
+$("editBtn").onclick=()=>{
+  S.editing=!S.editing;
+  $("editBtn").textContent=S.editing?"Xong":"Sửa giờ";$("editBtn").classList.toggle("on",S.editing);
+  document.body.classList.toggle("editing",S.editing);$("editBar").classList.toggle("hidden",!S.editing);
+};
+function openTimeEdit(d,t){
+  const dt=parse(d),v=S.slots[keyOf(d,t)],booked=v&&!v.off,ts=timesFor(d),i=ts.indexOf(t);
+  const nudge=m=>{const x=tMin($("tNew").value||t)+m;$("tNew").value=pad(Math.floor(((x%1440)+1440)%1440/60))+":"+pad(((x%60)+60)%60);check()};
+  sheet(`<h2>Đổi giờ khung ${label(t)}</h2><div class="sub">Ngày ${dt.getDate()}/${dt.getMonth()+1} (${lunar(d)})${booked?` · khách ${esc(v.name)} sẽ đi theo giờ mới`:""}</div>
+    <label for="tNew">Giờ mới</label><input id="tNew" class="bigTime" type="time" step="300" value="${t}">
+    <div class="quick"><button data-m="-30">−30′</button><button data-m="-15">−15′</button><button data-m="15">+15′</button><button data-m="30">+30′</button></div>
+    <div class="err" id="tErr"></div>
+    <button class="btnP" id="tSave">Lưu giờ mới</button>
+    <button class="btnG" id="tAll">Đổi ${label(t)} cho mọi ngày dùng giờ mặc định</button>
+    <div class="chipRow"><button id="tAdd">+ Thêm khung ngày này</button>${booked?"":`<button id="tDel" class="btnBad">Bỏ khung này</button>`}</div>
+    <button class="btnG" id="x">Đóng</button>`);
+  $("x").onclick=close;
+  if(hasOwn(d)||!S.cfg.times.includes(t))$("tAll").remove();
+  const check=()=>{const nt=$("tNew").value;$("tErr").textContent=nt&&nt!==t&&ts.includes(nt)?`Ngày này đã có khung ${label(nt)}.`:""};
+  $("tNew").oninput=check;
+  $("sheet").querySelectorAll(".quick button").forEach(b=>b.onclick=()=>nudge(+b.dataset.m));
+  $("tSave").onclick=async()=>{const nt=$("tNew").value;if(!nt)return;if(nt===t)return close();
+    if(ts.includes(nt))return check();await moveCell(d,t,nt);close()};
+  if($("tAll"))$("tAll").onclick=async()=>{
+    const nt=$("tNew").value;if(!nt||nt===t)return $("tErr").textContent="Chọn giờ mới trước nhé.";
+    if(S.cfg.times.includes(nt))return $("tErr").textContent=`Giờ mặc định đã có ${label(nt)}.`;
+    const ds=days().filter(x=>!hasOwn(x)),old=[];
+    for(const x of ds){const sv=S.slots[keyOf(x,t)];if(sv){S.slots[keyOf(x,nt)]=sv;delete S.slots[keyOf(x,t)];old.push([x,sv])}}
+    S.cfg={...S.cfg,times:S.cfg.times.map(y=>y===t?nt:y).sort()};render();close();
+    try{await store.saveConfig(S.cfg);for(const [x,sv] of old){await store.saveSlot(keyOf(x,nt),sv);await store.saveSlot(keyOf(x,t),null)}}catch(e){alertBox("Chưa lưu được: "+e.message)}
+  };
+  $("tAdd").onclick=async()=>{
+    const base=tMin(ts[ts.length-1]||"08:00")+90;let nt=pad(Math.min(23,Math.floor(base/60)))+":"+pad(base>=1440?0:base%60);
+    while(ts.includes(nt))nt=pad((+nt.slice(0,2)+1)%24)+":"+nt.slice(3);
+    S.cfg={...S.cfg,dayTimes:{...(S.cfg.dayTimes||{}),[d]:[...ts,nt].sort()}};render();
+    try{await store.saveConfig(S.cfg)}catch(e){alertBox("Chưa lưu được: "+e.message)}
+    openTimeEdit(d,nt);
+  };
+  if($("tDel"))$("tDel").onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Bấm lần nữa để bỏ";return}
+    S.cfg={...S.cfg,dayTimes:{...(S.cfg.dayTimes||{}),[d]:ts.filter(x=>x!==t)}};const off=S.slots[keyOf(d,t)];if(off)delete S.slots[keyOf(d,t)];
+    render();close();try{await store.saveConfig(S.cfg);if(off)await store.saveSlot(keyOf(d,t),null)}catch(e){alertBox("Chưa lưu được: "+e.message)}};
+}
+
+// ---------- Trình chỉnh khung giờ (dùng cho cả ngày riêng và mặc định) ----------
+let TE=[],TEd=null;
+function teHtml(times,d){TE=[...times];TEd=d;return`
+  <div class="te" id="teList"></div>
+  <div class="teAdd"><input id="teNew" type="time" step="300" value="09:00" aria-label="Giờ cần thêm"><button id="teAddBtn">+ Thêm giờ</button></div>
+  <details class="gen"><summary>Tạo nhanh theo giờ mở cửa</summary>
+    <div class="teGen"><div><label for="teO">Mở cửa</label><input id="teO" type="time" value="${TE[0]||"08:00"}"></div>
+      <div><label for="teC">Khách cuối</label><input id="teC" type="time" value="${TE[TE.length-1]||"20:00"}"></div>
+      <div><label for="teS">Mỗi khách (phút)</label><input id="teS" inputmode="numeric" value="90"></div>
+      <button id="teGenBtn">Tạo lại các khung giờ</button></div></details>`}
+function teBind(){
+  const draw=()=>{const used=TEd?bookedAt(TEd,TE):[];$("teList").innerHTML=TE.length?TE.map(t=>`<span class="${used.includes(t)?"used":""}">${label(t)}<button data-t="${t}" aria-label="Bỏ ${label(t)}">×</button></span>`).join(""):'<span style="padding:6px 12px;color:var(--muted)">Chưa có giờ nào (nghỉ)</span>';
+    $("teList").querySelectorAll("button").forEach(b=>b.onclick=()=>{TE=TE.filter(x=>x!==b.dataset.t);draw()})};
+  $("teAddBtn").onclick=()=>{const t=$("teNew").value;if(t&&!TE.includes(t)){TE=[...TE,t].sort();draw()}};
+  $("teGenBtn").onclick=()=>{const o=$("teO").value,c=$("teC").value,st=Math.max(15,+$("teS").value||60);if(!o||!c||c<o)return;
+    const out=[];for(let m=tMin(o);m<=tMin(c)&&out.length<24;m+=st)out.push(pad(Math.floor(m/60))+":"+pad(m%60));TE=out;draw()};
+  draw();
+}
+// Kiểm tra không bỏ mất giờ đã có khách
+function lostBookings(dayList,newTimes){
+  const lost=[];for(const d of dayList)for(const t of bookedAt(d,timesFor(d)))if(!newTimes(d).includes(t)){const dt=parse(d);lost.push(`${label(t)} ${dt.getDate()}/${dt.getMonth()+1} (${S.slots[keyOf(d,t)].name})`)}
+  return lost;
+}
+
+// ---------- Chỉnh giờ riêng cho một ngày ----------
+function openDay(d){
+  const dt=parse(d);
+  sheet(`<h2>Giờ làm ngày ${dt.getDate()}/${dt.getMonth()+1}</h2><div class="sub">${lunar(d)} · ${hasOwn(d)?"đang dùng giờ riêng":"đang dùng giờ mặc định"}</div>
+    ${teHtml(timesFor(d),d)}
+    <div class="hint" style="text-align:left">Giờ viền vàng là đã có khách, muốn bỏ thì xóa lịch khách trước.</div>
+    <div class="err" id="dErr"></div>
+    <button class="btnP" id="dSave">Lưu giờ cho ngày này</button>
+    <div class="chipRow"><button id="dOff">Nghỉ cả ngày</button><button id="dReset" ${hasOwn(d)?"":"disabled style=\"opacity:.4\""}>Về giờ mặc định</button></div>
+    <button class="btnG" id="x">Đóng</button>`);
+  teBind();$("x").onclick=close;
+  const apply=async list=>{
+    const lost=lostBookings([d],()=>list??S.cfg.times);
+    if(lost.length)return $("dErr").textContent="Còn khách ở: "+lost.join(", ")+". Xóa hoặc đổi giờ lịch đó trước.";
+    const dtm={...(S.cfg.dayTimes||{})};list===null?delete dtm[d]:dtm[d]=list;
+    S.cfg={...S.cfg,dayTimes:dtm};render();close();
+    try{await store.saveConfig(S.cfg)}catch(e){alertBox("Chưa lưu được: "+e.message)}
+  };
+  $("dSave").onclick=()=>apply([...TE]);
+  $("dOff").onclick=()=>apply([]);
+  $("dReset").onclick=()=>apply(null);
+}
+
+// ---------- Copy giờ trống để đăng TikTok/Facebook ----------
+$("copyBtn").onclick=async()=>{
+  const today=ymd(new Date());let txt=`${S.cfg.title} – ${S.cfg.shop}\nGiờ còn trống:\n`;
+  for(const d of days()){if(d<today)continue;const dt=parse(d);
+    const ts=timesFor(d),free=ts.filter(t=>!S.slots[keyOf(d,t)]).map(label);
+    txt+=`• ${dt.getDate()}/${dt.getMonth()+1} (${lunar(d)}): ${!ts.length?"NGHỈ":free.length?free.join(", "):"KÍN"}\n`}
+  txt+="Inbox để giữ chỗ nha!";
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch{}
+  sheet(`<h2>${ok?"Đã copy ✓":"Giờ còn trống"}</h2><div class="sub">${ok?"Dán vào bài đăng hoặc tin nhắn.":"Giữ tay vào ô dưới để chọn và copy."}</div>
+    <textarea class="out" readonly>${esc(txt)}</textarea><button class="btnG" id="x">Đóng</button>`);$("x").onclick=close;
+};
+
+
+// ---------- Xuất ảnh để đăng Facebook / TikTok ----------
+const EX={tpl:"red",from:null,to:null,foot:"Inbox để giữ chỗ nha! · Tiệm không phụ thu Tết"};
+function fit(ctx,txt,maxW,size,font){let z=size;do{ctx.font=font.replace("$",z)}while(ctx.measureText(txt).width>maxW&&--z>8);return z}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function star(ctx,x,y,r,c){ctx.save();ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,R=i%2?r*.28:r;ctx.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}ctx.fill();ctx.restore()}
+function blossom(ctx,x,y,r,c){ctx.save();ctx.fillStyle=c;for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;ctx.beginPath();ctx.arc(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.48,0,7);ctx.fill()}ctx.fillStyle="#f5c842";ctx.beginPath();ctx.arc(x,y,r*.28,0,7);ctx.fill();ctx.restore()}
+
+function drawPoster(dates,page,pages){
+  const W=1080,red=EX.tpl==="red";
+  const same=dates.every(d=>timesFor(d).join()===S.cfg.times.join()),ts=same?S.cfg.times:[...new Set(dates.flatMap(timesFor))];
+  const n=Math.max(1,...dates.map(d=>timesFor(d).length)),showHead=!red&&same;
+  const top=red?300:380,foot=red?130:190,headRow=showHead?70:0;
+  const rowH=Math.max(60,Math.min(110,Math.floor((1350-top-foot-headRow)/dates.length)));
+  const H=Math.max(1350,top+headRow+rowH*dates.length+foot);
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const tx=red?40:120,tw=W-tx*2,dw=red?170:180,cw=(tw-dw)/n,ty=top;
+  const pageTag=pages>1?` (${page}/${pages})`:"";
+  const tz=Math.min(...ts.map(t=>{x.font='700 30px "Be Vietnam Pro",sans-serif';return 30*(cw-12)/Math.max(x.measureText(label(t)).width,1)}),red?28:30);
+  const tf=`700 ${tz}px "Be Vietnam Pro",sans-serif`;
+
+  if(red){
+    const g=x.createRadialGradient(W/2,0,50,W/2,H*.4,H);g.addColorStop(0,"#a32a35");g.addColorStop(.6,"#6e1018");g.addColorStop(1,"#4a0a10");
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="rgba(245,200,66,.55)";x.lineWidth=2;x.strokeRect(18,18,W-36,H-36);x.strokeRect(26,26,W-52,H-52);
+    [[70,70],[W-70,70],[70,H-70],[W-70,H-70]].forEach(([a,b])=>blossom(x,a,b,26,"rgba(240,150,160,.8)"));
+    blossom(x,150,110,16,"rgba(240,150,160,.6)");blossom(x,W-150,110,16,"rgba(240,150,160,.6)");
+    x.textAlign="center";x.fillStyle="#f3d8a8";fit(x,S.cfg.shop,W-260,44,'italic 600 $px "Playfair Display",serif');x.fillText(S.cfg.shop,W/2,110);
+    x.fillStyle="#fbf1e4";fit(x,S.cfg.title+pageTag,W-200,104,'800 $px "Be Vietnam Pro",sans-serif');x.fillText(S.cfg.title+pageTag,W/2,225);
+    x.fillStyle="#f0cdbf";x.font='400 26px "Be Vietnam Pro",sans-serif';x.fillText("Ô đỏ là giờ đã kín · ô có giờ là còn trống",W/2,272);
+  }else{
+    x.fillStyle="#fbe4e8";x.fillRect(0,0,W,H);
+    x.fillStyle="#fdeff1";for(let i=0;i<W;i+=36)x.fillRect(i,0,18,H);
+    x.fillStyle="#fff8f9";rr(x,70,70,W-140,H-140,28);x.fill();
+    // dải ruy băng lượn quanh khung (mỗi cạnh một đường, êm ở góc)
+    x.lineCap="round";x.lineJoin="round";
+    const side=(ax,ay,bx,by,k)=>{const L=Math.hypot(bx-ax,by-ay),nx=-(by-ay)/L,ny=(bx-ax)/L;x.beginPath();
+      for(let i=0;i<=200;i++){const t=i/200,w=Math.sin(t*L/60+k)*13*Math.sin(Math.PI*t);x.lineTo(ax+(bx-ax)*t+nx*w,ay+(by-ay)*t+ny*w)}x.stroke()};
+    for(const [w,col] of [[16,"#e27d90"],[6,"#f6b9c4"]]){x.strokeStyle=col;x.lineWidth=w;
+      side(50,50,W-50,50,0);side(W-50,50,W-50,H-50,1);side(W-50,H-50,50,H-50,2);side(50,H-50,50,50,3);
+      x.beginPath();for(const [a,b] of [[50,50],[W-50,50],[W-50,H-50],[50,H-50]]){x.moveTo(a+12,b);x.arc(a,b,12,0,7)}x.stroke()}
+    // nơ trên cùng
+    x.fillStyle="#e27d90";for(const s of[-1,1]){x.beginPath();x.ellipse(W/2+s*70,62,72,34,s*.25,0,7);x.fill()}
+    x.fillStyle="#f3aab8";for(const s of[-1,1]){x.beginPath();x.ellipse(W/2+s*70,62,46,18,s*.25,0,7);x.fill()}
+    x.fillStyle="#c95a70";x.beginPath();x.ellipse(W/2,62,24,26,0,0,7);x.fill();
+    x.strokeStyle="#e27d90";x.lineWidth=14;for(const s of[-1,1]){x.beginPath();x.moveTo(W/2,70);x.quadraticCurveTo(W/2+s*50,140,W/2+s*30,190);x.stroke()}
+    [[140,150,22],[W-140,160,20],[200,300,14],[W-190,310,16],[110,H/2,18],[W-110,H/2+80,18],[150,H-170,16],[W-160,H-200,14]].forEach(([a,b,r])=>star(x,a,b,r,"#d96a80"));
+    x.textAlign="center";x.fillStyle="#c2405a";fit(x,S.cfg.shop,W-340,92,'700 $px "Dancing Script",cursive');x.fillText(S.cfg.shop,W/2,240);
+    x.fillStyle="#a8283f";fit(x,S.cfg.title+pageTag,W-300,66,'700 $px "Playfair Display",serif');x.fillText(S.cfg.title+pageTag,W/2,330);
+  }
+
+  // bảng
+  const tableH=headRow+rowH*dates.length;
+  x.fillStyle=red?"#fbf1e4":"#fffafb";x.fillRect(tx,ty,tw,tableH);
+  if(showHead){x.fillStyle="#fde9ed";x.fillRect(tx,ty,tw,headRow);x.textAlign="center";x.fillStyle="#a8283f";
+    x.font=tf;ts.forEach((t,i)=>x.fillText(label(t),tx+dw+cw*i+cw/2,ty+headRow/2+10))}
+  dates.forEach((d,r)=>{
+    const y=ty+headRow+rowH*r,dt=parse(d);
+    x.textAlign="center";x.fillStyle=red?"#8d1a23":"#a8283f";
+    x.font=`700 ${Math.min(34,rowH*.36)}px "Be Vietnam Pro",sans-serif`;x.fillText(`${dt.getDate()}/${dt.getMonth()+1}`,tx+dw/2,y+rowH*.46);
+    x.fillStyle=red?"#8a6a62":"#c06a7c";x.font=`${red?"400":"italic 600"} ${Math.min(24,rowH*.27)}px ${red?'"Be Vietnam Pro",sans-serif':'"Playfair Display",serif'}`;
+    x.fillText(red?`(${lunar(d)})`:lunar(d),tx+dw/2,y+rowH*.78);
+    const dts=timesFor(d);
+    if(!dts.length){x.fillStyle=red?"#d8c9bf":"#f3dde2";x.fillRect(tx+dw,y,tw-dw,rowH);x.textAlign="center";x.fillStyle=red?"#6d4b45":"#b3304a";
+      x.font=`800 ${Math.min(30,rowH*.4)}px "Be Vietnam Pro",sans-serif`;x.fillText("NGHỈ",tx+dw+(tw-dw)/2,y+rowH/2+10);return}
+    for(let i=dts.length;i<n;i++){x.fillStyle=red?"#eadbd0":"#f6e8eb";x.fillRect(tx+dw+cw*i,y,cw,rowH)}
+    dts.forEach((t,i)=>{
+      const cx=tx+dw+cw*i,v=S.slots[keyOf(d,t)];
+      if(v){x.fillStyle=red?"#a3242f":"#f4c3cd";x.fillRect(cx,y,cw,rowH);
+        x.fillStyle=red?"#fbf1e4":"#b3304a";fit(x,"KÍN",cw-10,red?26:28,red?'800 $px "Be Vietnam Pro",sans-serif':'700 $px "Dancing Script",cursive');x.fillText(red?"KÍN":"Kín",cx+cw/2,y+rowH/2+9)}
+      else if(red||!showHead){x.fillStyle=red?"#3a1216":"#c06a7c";x.font=tf;x.fillText(label(t),cx+cw/2,y+rowH/2+10)}
+    });
+  });
+  x.strokeStyle=red?"#d9bfae":"#e9a9b6";x.lineWidth=2;
+  for(let r=0;r<=dates.length;r++){const y=ty+headRow+rowH*r;x.beginPath();x.moveTo(tx,y);x.lineTo(tx+tw,y);x.stroke()}
+  if(!red){x.beginPath();x.moveTo(tx,ty);x.lineTo(tx+tw,ty);x.stroke()}
+  const vline=(cx,y0,y1)=>{x.beginPath();x.moveTo(cx,y0);x.lineTo(cx,y1);x.stroke()};
+  vline(tx,ty,ty+tableH);vline(tx+dw,ty,ty+tableH);vline(tx+tw,ty,ty+tableH);
+  if(showHead)for(let i=1;i<n;i++)vline(tx+dw+cw*i,ty,ty+headRow);
+  dates.forEach((d,r)=>{if(!timesFor(d).length)return;const y=ty+headRow+rowH*r;for(let i=1;i<n;i++)vline(tx+dw+cw*i,y,y+rowH)});
+
+  // chân trang
+  const fy=ty+tableH;
+  if(red){x.fillStyle="#f3d8a8";x.textAlign="center";fit(x,EX.foot,W-160,32,'600 $px "Be Vietnam Pro",sans-serif');x.fillText(EX.foot,W/2,fy+72)}
+  else{x.fillStyle="#b3304a";x.textAlign="center";fit(x,EX.foot,W-280,30,'600 $px "Be Vietnam Pro",sans-serif');x.fillText(EX.foot,W/2,fy+58);
+    x.textAlign="right";fit(x,S.cfg.shop,420,48,'700 $px "Dancing Script",cursive');x.fillText(S.cfg.shop+" ♡",W-120,fy+112)}
+  return c;
+}
+
+let exCanvases=[];
+async function renderExport(){
+  try{await Promise.all(['800 40px "Be Vietnam Pro"','italic 600 40px "Playfair Display"','700 40px "Playfair Display"','700 40px "Dancing Script"'].map(f=>document.fonts.load(f,"Lịch Tết ơ")))}catch{}
+  const all=days().filter(d=>d>=EX.from&&d<=EX.to);
+  const per=16,pages=Math.max(1,Math.ceil(all.length/per));
+  exCanvases=[];for(let p=0;p<pages;p++)exCanvases.push(drawPoster(all.slice(p*per,(p+1)*per),p+1,pages));
+  const box=$("pv");if(!box)return;box.innerHTML="";
+  if(!all.length){box.textContent="Không có ngày nào trong khoảng đã chọn.";return}
+  exCanvases.forEach(c=>{const im=new Image();im.src=c.toDataURL("image/jpeg",.92);im.alt="Ảnh lịch";box.append(im)});
+}
+const toBlob=c=>new Promise(r=>c.toBlob(r,"image/png"));
+async function saveImages(btn){
+  const name=i=>`lich-tet-${i+1}.png`;
+  const dl=null;
+  try{
+    if(dl){for(let i=0;i<exCanvases.length;i++)await dl.save({filename:name(i),data:await toBlob(exCanvases[i])})}
+    else{
+      const files=await Promise.all(exCanvases.map(async(c,i)=>new File([await toBlob(c)],name(i),{type:"image/png"})));
+      if(navigator.canShare?.({files}))await navigator.share({files});
+      else files.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click()});
+    }
+    btn.textContent="Đã lưu ✓";
+  }catch(e){if(e?.code!=="declined"&&e?.name!=="AbortError")$("exErr").textContent="Chưa lưu được. Nhấn giữ vào ảnh để lưu nhé."}
+}
+$("imgBtn").onclick=()=>{
+  const today=ymd(new Date());
+  EX.from=EX.from||(today>S.cfg.from&&today<=S.cfg.to?today:S.cfg.from);EX.to=EX.to||S.cfg.to;
+  sheet(`<h2>Xuất ảnh lịch</h2><div class="sub">Ô đã có khách sẽ ghi “KÍN”, không hiện tên khách.</div>
+    <label>Mẫu ảnh</label>
+    <div class="tpl"><button data-t="red" class="${EX.tpl==="red"?"on":""}"><i style="background:#6e1018"></i>Đỏ Tết</button>
+      <button data-t="pink" class="${EX.tpl==="pink"?"on":""}"><i style="background:#f4c3cd;border:2px solid #e27d90"></i>Hồng nơ</button></div>
+    <div class="row2"><div><label for="eFrom">Từ ngày</label><input id="eFrom" type="date" value="${EX.from}" min="${S.cfg.from}" max="${S.cfg.to}"></div>
+      <div><label for="eTo">Đến ngày</label><input id="eTo" type="date" value="${EX.to}" min="${S.cfg.from}" max="${S.cfg.to}"></div></div>
+    <label for="eFoot">Dòng chữ cuối ảnh</label><input id="eFoot" value="${esc(EX.foot)}">
+    <div class="pv" id="pv">Đang vẽ ảnh…</div>
+    <div class="hint">Nhiều hơn 16 ngày sẽ tách thành nhiều ảnh để đăng dạng album.</div>
+    <div class="err" id="exErr"></div>
+    <button class="btnP" id="exSave">Lưu ảnh về máy</button>
+    <div class="hint">Hoặc nhấn giữ vào ảnh → “Lưu vào Ảnh”.</div>
+    <button class="btnG" id="x">Đóng</button>`);
+  $("x").onclick=close;
+  $("sheet").querySelectorAll(".tpl button").forEach(b=>b.onclick=()=>{EX.tpl=b.dataset.t;$("sheet").querySelectorAll(".tpl button").forEach(o=>o.classList.toggle("on",o===b));renderExport()});
+  $("eFrom").onchange=()=>{EX.from=$("eFrom").value;renderExport()};
+  $("eTo").onchange=()=>{EX.to=$("eTo").value;renderExport()};
+  let tm;$("eFoot").oninput=()=>{EX.foot=$("eFoot").value;clearTimeout(tm);tm=setTimeout(renderExport,300)};
+  $("exSave").onclick=e=>saveImages(e.currentTarget);
+  renderExport();
+};
+
+// ---------- Cài đặt ----------
+$("setBtn").onclick=()=>{
+  const c=S.cfg;
+  sheet(`<h2>Cài đặt bảng lịch</h2>
+    <label for="sShop">Tên tiệm</label><input id="sShop" value="${esc(c.shop)}">
+    <label for="sTitle">Tiêu đề</label><input id="sTitle" value="${esc(c.title)}">
+    <div class="row2"><div><label for="sFrom">Từ ngày</label><input id="sFrom" type="date" value="${c.from}"></div>
+      <div><label for="sTo">Đến ngày</label><input id="sTo" type="date" value="${c.to}"></div></div>
+    <label>Khung giờ mặc định (áp dụng cho mọi ngày không đặt giờ riêng)</label>
+    ${teHtml(c.times,null)}
+    <div class="err" id="sErr"></div>
+    <button class="btnP" id="sSave">Lưu cài đặt</button><button class="btnG" id="x">Đóng</button>
+    <button class="btnG btnBad" id="sOut">Đăng xuất (${esc(auth?.currentUser?.email||"")})</button>`);
+  $("sOut").onclick=async()=>{close();await signOut(auth)};
+  teBind();$("x").onclick=close;
+  $("sSave").onclick=async()=>{
+    const times=[...TE];
+    if(!times.length)return $("sErr").textContent="Cần ít nhất 1 khung giờ.";
+    const lost=lostBookings(days().filter(d=>!hasOwn(d)),()=>times);
+    if(lost.length)return $("sErr").textContent="Còn khách ở: "+lost.slice(0,5).join(", ")+(lost.length>5?"…":"")+". Đổi giờ hoặc xóa lịch đó trước.";
+    if(!$("sFrom").value||!$("sTo").value||$("sFrom").value>$("sTo").value)return $("sErr").textContent="Kiểm tra lại ngày bắt đầu và kết thúc.";
+    S.cfg={shop:$("sShop").value.trim()||DEFAULT.shop,title:$("sTitle").value.trim()||DEFAULT.title,from:$("sFrom").value,to:$("sTo").value,times:[...new Set(times)].sort(),dayTimes:S.cfg.dayTimes||{}};
+    render();close();try{await store.saveConfig(S.cfg)}catch(e){alertBox("Chưa lưu được cài đặt: "+e.message)}
+  };
+};
+
+// ---------- Khởi động ----------
+function note(m){$("modeNote").textContent=m;$("modeNote").classList.remove("hidden")}
+function showLogin(on){$("login").classList.toggle("hidden",!on);$("wrap").classList.toggle("hidden",on);$("dock").classList.toggle("hidden",on);
+  if(on)$("stat").textContent="Đăng nhập để xem lịch"}
+async function boot(){
+  const data=await store.load();
+  if(data.config)S.cfg={...DEFAULT,...data.config};
+  S.slots=data.slots||{};render();
+  store.watch(slots=>{S.slots=slots;render()});
+  store.watchConfig(c=>{S.cfg={...DEFAULT,...c};render()});
+}
+const VN={"auth/invalid-credential":"Sai email hoặc mật khẩu.","auth/wrong-password":"Sai mật khẩu.","auth/user-not-found":"Không có tài khoản với email này.",
+  "auth/invalid-email":"Email không hợp lệ.","auth/too-many-requests":"Thử sai nhiều lần, đợi vài phút rồi thử lại.","auth/network-request-failed":"Không có mạng."};
+$("loginBtn").onclick=async()=>{
+  $("loginErr").textContent="";
+  try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}
+  catch(e){$("loginErr").textContent=VN[e.code]||("Không đăng nhập được: "+(e.code||e.message))}};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("loginBtn").onclick()};
+$("forgotBtn").onclick=async()=>{const em=$("em").value.trim();if(!em)return $("loginErr").textContent="Nhập email trước rồi bấm Quên mật khẩu.";
+  try{await sendPasswordResetEmail(auth,em);$("loginErr").textContent="Đã gửi email đặt lại mật khẩu, kiểm tra hộp thư nhé."}catch(e){$("loginErr").textContent=VN[e.code]||e.code}};
+
+render();
+if(!ready){note("Chưa dán cấu hình Firebase vào file firebase-config.js. Xem HUONG-DAN.md.");showLogin(false);$("dock").classList.add("hidden")}
+else onAuthStateChanged(auth,async u=>{
+  store?.stop?.();
+  if(!u){store=null;S.slots={};render();showLogin(true);return}
+  showLogin(false);store=fbStore(u.uid);
+  try{await boot()}catch(e){alertBox("Không tải được lịch: "+(e.code||e.message)+". Kiểm tra lại mục Rules của Firestore.")}
+});
+}
+</script>
+</body>
+</html>
